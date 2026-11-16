@@ -25,6 +25,21 @@ e checa conflitos antes de mostrar os horários).
 - Depois: seção de agendamento no portfólio (PT-BR, PT-PT, EN) + botão no contato.
 - Lembrado em 19/10/2026.
 
+## Serviço: e-mail profissional sem mensalidade do Google
+Oferecer aos clientes da Prog `contato@dominiodocliente` com caixa de entrada, agenda e página de
+agendamento, sem pagar Google Workspace (R$ 34,50 a R$ 39,20 por usuário/mês no anual, conferido
+em 16/11/2026). Base: **Mailflare** (github.com/hieunc229/mailflare, AGPL-3.0), na Cloudflare,
+recebendo grátis pelo Email Routing e enviando pelo Resend (3.000 e-mails/mês grátis).
+- Limites conferidos no código (16/11/2026): o plano grátis tem **um usuário só** (o administrador,
+  com quantas caixas e domínios quiser); login para outra pessoa, encaminhamento e caixa
+  compartilhada exigem licença Pro ou Team (preço não publicado). Uma instalação por conta da
+  Cloudflare, e o domínio precisa estar com o DNS nessa conta.
+- Logo, para cliente: uma instalação na conta da Cloudflare do próprio cliente, com ele como
+  administrador. Cobrar a implantação (DNS, caixas, importação do Gmail) e, se quiser, suporte mensal.
+- Teste em andamento: Prog Imports, Prog Soluções e VitaliTI (de graça, como piloto). Ver se o
+  e-mail chega bem (spam), se o envio não cai e quanto suporte dá antes de vender.
+- Anotado em 16/11/2026, a partir de um Reel do Igor Henrique (15/11/2026).
+
 ## Vídeos e criativos para anúncios
 Gerar vídeos e peças para anúncios (Instagram, Meta Ads, LinkedIn etc.) com
 qualidade de estúdio: motion design, edição tipo Photoshop/Illustrator e 3D no
