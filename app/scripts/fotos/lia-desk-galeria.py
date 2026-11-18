@@ -1,12 +1,12 @@
 """Monta a galeria da Lia Desk (capa, telas e vídeos) para o portfólio.
 
-As imagens de origem ficam no projeto Lia PC (docs/imagens, com dados de mentira)
+As imagens de origem ficam no projeto Lia Desk, pasta App (docs/imagens, com dados de mentira)
 e os vídeos em docs/midia/fonte/videos (fora do git de lá). Cada tela vira um
 cartão de cantos arredondados sobre um fundo escuro com brilho lilás, no formato
 16:11 das miniaturas da galeria. Os vídeos saem em MP4 (H.264, sem áudio) com
 um quadro parado em WebP para o poster.
 
-    python scripts/fotos/lia-desk-galeria.py "C:/Apps/1 - Dev/Prog Soluções/2 - Meus projetos/Lia PC"
+    python scripts/fotos/lia-desk-galeria.py "C:/Apps/1 - Dev/Prog Soluções/2 - Meus projetos/Lia Desk/App"
 
 Depois, rode miniaturas.py na capa (public/assets/liadesk-capa.webp).
 """
