@@ -14,6 +14,11 @@ export const RESULTADOS = {
     { valor: { pt: "−70%", en: "−70%" }, rotulo: { pt: "de tempo para fechar o mês", en: "time to close the month" }, exemplo: true },
     { valor: { pt: "+300", en: "+300" }, rotulo: { pt: "produtos no catálogo online", en: "products in the online catalog" }, exemplo: true },
   ],
+  "lia-desk": [
+    { valor: { pt: "49", en: "49" }, rotulo: { pt: "animações na barrinha (20 próprias e 29 de pixel art)", en: "animations on the bar (20 original and 29 pixel art)" } },
+    { valor: { pt: "26", en: "26" }, rotulo: { pt: "widgets no painel de mesa do celular", en: "widgets on the phone desk dashboard" } },
+    { valor: { pt: "3", en: "3" }, rotulo: { pt: "estilos na tela: entalhe, pílula e bolinha", en: "on-screen styles: notch, pill and bubble" } },
+  ],
   tecnopallet: [
     { valor: { pt: "4,7★", en: "4.7★" }, rotulo: { pt: "no Google, em destaque no topo do site", en: "on Google, featured at the top of the site" } },
     { valor: { pt: "3x", en: "3x" }, rotulo: { pt: "mais pedidos de orçamento pelo site", en: "more quote requests through the site" }, exemplo: true },

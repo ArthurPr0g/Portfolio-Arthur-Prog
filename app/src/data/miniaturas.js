@@ -8,6 +8,7 @@ const CAPAS = {
   "/assets/lumen-d02-inicio.webp": [2000, 640, 1200],
   "/assets/saloes-01-lancamento.webp": [2000, 640, 1200],
   "/assets/consorcio.webp": [1080, 640],
+  "/assets/liadesk-capa.webp": [1344, 640, 1200],
 };
 
 /** srcset de uma capa ("…-640.webp 640w, …"), ou undefined se não houver versões menores. */

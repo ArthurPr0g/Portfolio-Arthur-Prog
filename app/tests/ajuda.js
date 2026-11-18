@@ -10,6 +10,9 @@ export const PAGINAS_PRINCIPAIS = [
   "/en",
   "/en/pricing",
   "/pt/projetos/prog-imports",
+  "/pt/projetos/lia-desk",
+  "/pt-pt/projetos/lia-desk",
+  "/en/projects/lia-desk",
 ];
 
 /**

@@ -32,6 +32,12 @@ Portfólio estático em React + Vite. Sem banco de dados nem variáveis de ambie
 - Depoimentos aceitam `foto`, `link` e `projeto` (slug do case).
 - `app/src/data/resultados.js`: números de cada case. Itens com `exemplo: true` NÃO aparecem no site; para conferir, abrir o projeto com `?rascunho=1`. Nunca publicar número inventado como real.
 
+## Vídeos na galeria e o case Lia Desk (18/11/2026)
+- Item da galeria aceita `video` (MP4 mudo) além de `src` (vira o poster): toca em loop só quando aparece na tela, nunca com "reduzir movimento", e abre no lightbox. Projeto aceita `video: { src, poster }` (seção "Vídeo" antes da galeria, com controles). Os MP4 de `app/public/assets` entram no Git (exceção no `.gitignore`).
+- Lia Desk (`lia-desk`): repositório PRIVADO, sem link para ele. Imagens de `Lia PC/docs/imagens` (dados de mentira) e vídeos de `docs/midia/fonte/videos`, montados por `app/scripts/fotos/lia-desk-galeria.py` (cartão sobre fundo escuro, 16:11; abas "Prog"/"LM" da Estante cobertas). Sem a voz da Lia (VoiceStudio é só não comercial). Crédito do pixel art: pixelfx (MIT), na legenda.
+- **Falta preencher** no topo de `content.js`: `LIA_DESK_SITE` (site com as demos, repo lia-desk-site; o botão "Testar no navegador" aparece sozinho) e `LIA_DESK_REELS` (trecho curto do Reels + capa, de `Videos/Reels Lia Desk/saida`).
+- Testes contra o build local: `npm test` usa o site publicado; `vite preview` não serve o HTML de cada página. Use um servidor que entregue `<pasta>/index.html` e rode `BASE_URL=http://localhost:<porta> npx playwright test`.
+
 ## SEO
 - `app/src/seo.js` define título, descrição, canonical, hreflang, imagem e JSON-LD de cada página.
 - No build, `scripts/prerender.mjs` grava um HTML por página com esses dados + `sitemap.xml` e `robots.txt`.

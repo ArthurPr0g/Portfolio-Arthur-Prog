@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Reveal from "../components/Reveal";
 import BeforeAfter from "../components/BeforeAfter";
 import { useTilt } from "../hooks/useTilt";
@@ -35,12 +35,34 @@ function Numeros({ slug, lang }) {
   );
 }
 
+// Vídeo mudo em loop que só toca quando aparece na tela (e nunca com "reduzir movimento").
+function VideoNaTela({ src, poster, label }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || !("IntersectionObserver" in window)) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    v.muted = true;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) v.play().catch(() => {});
+      else v.pause();
+    }, { threshold: 0.25 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [src]);
+  return <video ref={ref} src={src} poster={poster} muted loop playsInline preload="none" aria-label={label} />;
+}
+
 function GalleryItem({ item, index, onZoom }) {
   const tiltRef = useTilt();
   return (
     <Reveal as="figure" delay={Math.min(index, 7) * 60} className="project-page__gallery-item">
-      <button ref={tiltRef} onClick={() => onZoom(item.src)} className="project-page__gallery-btn">
-        <img src={item.src} alt={item.caption} loading="lazy" />
+      <button ref={tiltRef} onClick={() => onZoom(item.video || item.src)} className="project-page__gallery-btn">
+        {item.video ? (
+          <VideoNaTela src={item.video} poster={item.src} label={item.caption} />
+        ) : (
+          <img src={item.src} alt={item.caption} loading="lazy" />
+        )}
       </button>
       <figcaption>{item.caption}</figcaption>
     </Reveal>
@@ -128,6 +150,17 @@ export default function ProjectPage({ project, nextProject, onSection, onOpenPro
             ))}
           </div>
         </div>
+
+        {project.video && (
+          <div className="project-page__section">
+            <Reveal as="h2" className="project-page__section-title">
+              {t("Vídeo", "Video")}
+            </Reveal>
+            <Reveal as="div" className="project-page__video">
+              <video src={project.video.src} poster={project.video.poster} controls playsInline preload="none" />
+            </Reveal>
+          </div>
+        )}
 
         <div className="project-page__section">
           <Reveal as="h2" className="project-page__section-title">

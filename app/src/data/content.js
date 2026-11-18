@@ -11,6 +11,17 @@ const vt = (n) => P + "vitaliti-" + n + ".webp";
 const lm = (n) => P + "lumen-" + n + ".webp";
 const sl = (n) => P + "saloes-" + n + ".webp";
 const pi = (n) => P + "progimports-" + n + ".webp";
+const ld = (n) => P + "liadesk-" + n + ".webp";
+// Animação da galeria: vídeo curto (MP4, sem som) com um quadro parado como poster.
+const ldv = (n) => ({ src: ld(n), video: P + "liadesk-" + n + ".mp4" });
+
+// Lia Desk: espaços para preencher quando ficarem prontos (vazio = não aparece).
+// LIA_DESK_SITE: endereço do site com as demos (pasta "Lia Desk Site", repo lia-desk-site).
+// LIA_DESK_REELS: vídeo do anúncio. Copie um trecho curto (MP4, sem a voz da Lia) e a capa
+//   para public/assets e preencha, por exemplo:
+//   { src: "/assets/liadesk-reels.mp4", poster: "/assets/liadesk-reels-capa.webp" }
+const LIA_DESK_SITE = "";
+const LIA_DESK_REELS = null;
 
 // WhatsApp da Lia, a atendente de IA da Prog Soluções (desde 30/10/2026). O pessoal do Arthur não aparece mais.
 export const WHATSAPP_NUMBER = "5562996368281";
@@ -57,6 +68,47 @@ export const PROJECTS = [
       { src: pi("painel-financeiro"), caption: "Gestão — financeiro e fluxo de caixa" },
       { src: pi("painel-orcamentos"), caption: "Gestão — orçamentos com cotação do dólar" },
       { src: pi("painel-colecoes"), caption: "Gestão — coleções da loja" },
+    ],
+  },
+  {
+    slug: "lia-desk",
+    title: "Lia Desk",
+    meta: "Produto com IA · App para Windows · 2026",
+    desc: "Assistente de voz em português que mora no topo do Windows. Você fala, que ela faz.",
+    seo: "Lia Desk, assistente de voz em português para Windows: ouve, responde, vê a tela e age no PC, com reuniões com ata, música com letra e mapas mentais.",
+    linkUrl: LIA_DESK_SITE || undefined,
+    linkLabel: "Testar no navegador",
+    video: LIA_DESK_REELS || undefined,
+    cover: ld("capa"),
+    problema: "O dia no computador é cheio de passos pequenos que tiram o foco: achar a janela da música, conferir o WhatsApp, aprovar um comando do Claude Code, lembrar de gravar a reunião, descobrir por que o PC esquentou. Cada um pede uma troca de janela.",
+    solucao: "O Lia Desk junta tudo num lugar só, no alto da tela, e resolve por voz. Basta dizer \"Lia\" ou apertar Ctrl+Alt+L: ela abre programas, controla a música com a letra sincronizada, grava reuniões e entrega a ata em Word e PDF, transforma aulas em vídeo em mapas mentais, mostra os avisos dos apps e, quando precisa, olha a tela e clica por você. Cada pessoa liga só os módulos que usa.",
+    techs: ["Python", "Electron", "Node.js", "Claude (Anthropic)", "Whisper", "Vosk", "Gemini"],
+    resultado: "Uma assistente que vive no topo do Windows em três estilos (entalhe, pílula ou bolinha), em uso diário nos computadores da Prog Soluções. O que é sensível fica no PC: o \"Lia\" é reconhecido sem internet, ela nunca digita senha e o conteúdo das conversas privadas não vai para a IA.",
+    processo: [
+      "Mapeamento dos passos pequenos do dia no PC que tiram o foco",
+      "Desenho da ilha no topo da tela, em três estilos, com animações que mostram o que ela está fazendo",
+      "Voz no próprio PC: o \"Lia\" é reconhecido sem internet (Vosk) e a fala é transcrita na placa de vídeo (Whisper)",
+      "Cérebro com o Claude e ferramentas que agem no Windows, com limites: ela para em senha e pagamento e pergunta antes de enviar ou apagar",
+      "Módulos que cada pessoa liga e desliga, com um instalador que só baixa o necessário",
+      "Testes automáticos de ponta a ponta: cada conserto vira um teste para o erro não voltar",
+    ],
+    gallery: [
+      { src: ld("ilha-entalhe"), caption: "O entalhe no topo da tela: hora, gravar, estante, avisos, limites e música" },
+      { ...ldv("conversa"), caption: "Pedido por voz com legenda ao vivo: abre o Spotify e coloca um timer de 25 minutos" },
+      { ...ldv("pronta-agua"), caption: "Sinal de pronta: a barrinha se enche de água quando ela acorda" },
+      { src: ld("musica-letra"), caption: "Música com a letra sincronizada e a tradução linha a linha" },
+      { src: ld("estante"), caption: "Estante: arquivos à mão, com ações para cada tipo (resumir, virar nota, converter)" },
+      { src: ld("mapa-mental"), caption: "Mapa mental montado a partir de uma aula em vídeo" },
+      { src: ld("central-reunioes"), caption: "Reuniões gravadas, com a ata em Word e PDF" },
+      { src: ld("notificacoes"), caption: "Avisos do WhatsApp, do GitHub e da Vercel na ilha" },
+      { ...ldv("controle-visual"), caption: "A Lia usa o PC: o cursor de luz mostra cada clique antes de acontecer" },
+      { src: ld("permissao"), caption: "Pedido de permissão do Claude Code respondido na própria ilha" },
+      { src: ld("painel-de-mesa"), caption: "Painel de mesa: um celular parado vira um painel ao vivo do PC" },
+      { src: ld("central-saude"), caption: "Saúde do PC: medidores ao vivo e os programas que mais pesam" },
+      { src: ld("central-estudio"), caption: "Estúdio de personalização, com looks prontos e prévia ao vivo" },
+      { src: ld("bolinha"), caption: "Estilo bolinha, com os botões em órbita" },
+      { ...ldv("pixel-art"), caption: "Animações de pixel art na barrinha (pixelfx, licença MIT)" },
+      { ...ldv("dinamismo"), caption: "A barrinha reage: água verde quando termina, vermelha quando dá erro, volume como líquido" },
     ],
   },
   {
